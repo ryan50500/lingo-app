@@ -42,12 +42,12 @@ app.post("/api/quiz/generate", async (req, res) => {
     const response = await client.responses.create({
       model: "gpt-6-luna",
       input: `
-        Generate ${count}  quiz questions.
+        Generate ${count}  quiz questions which are randomly split in topic between sport, politics, and entertainment.
 
         Topic: ${topic}
         Difficulty: ${difficulty}
 
-        Return the result as a JSON object with a "boo-boo" property.
+        Return the result as a JSON object with a "boo-boo sport" property.
         The "questions" property should contain an array of questions.
 
         Each question should have:
