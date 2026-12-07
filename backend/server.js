@@ -12,7 +12,7 @@ app.use(express.json());
 
 // Receives quiz settings and generates quiz questions using OpenAI.
 app.post("/api/quiz/generate", async (req, res) => {
-  console.log("what about this or?");
+  console.log("what about boo?");
   try {
     // 1. Get the quiz settings sent from SetupPage.tsx.
     const { topic, difficulty, questionCount } = req.body;
@@ -42,12 +42,13 @@ app.post("/api/quiz/generate", async (req, res) => {
     const response = await client.responses.create({
       model: "gpt-6-luna",
       input: `
-        Generate ${count}  quiz questions which are randomly split in topic between sport, politics, and entertainment.
-
-        Topic: ${topic}
-        Difficulty: ${difficulty}
-
-        Return the result as a JSON object with a "boo-boo sport" property.
+        Generate ${count} questions which ask the user to select the only one right answer from four options. 
+        Each question will give a natural polish conversational sentence from a random dialogue that 2 people might have (so not bookish language) and one word will be blanked out. The user will have to select the correct word to fill in the blank from four options, ensuring that the answer they select is the grammatically correct one,
+    and the user will have to drag the correct answer into the blank.
+        The questions should be about "${topic}" and should be at a "${difficulty}" difficulty level.
+        Also, try not to produce obvious questions such as ' Piosenkarka ______ wieczorem' where the answer is obviously śpiewała because Piosenkarka is feminie and śpiewała is the only feminine option, instead try to produce questions where the user has to really think about the grammar and not just the obvious gender of the subject.
+        Also, the type of questions asked needs to focus on choosing the correct noun endings.
+        Return the result as a JSON object with a "questions" property.
         The "questions" property should contain an array of questions.
 
         Each question should have:
