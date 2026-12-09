@@ -1,4 +1,4 @@
-import { useQuizSession } from "../../app/QuizSessionContext";
+import { useQuizSession } from "../../context/useQuizSession";
 
 export function QuizPage() {
   const { questions } = useQuizSession();

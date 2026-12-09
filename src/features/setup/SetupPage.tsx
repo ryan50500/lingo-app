@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { generateQuiz } from "../../services/quizApi";
-import { useQuizSession } from "../../app/QuizSessionContext";
+import { useQuizSession } from "../../context/useQuizSession";
 
 // Collects the user's quiz settings and sends them to the backend.
 export function SetupPage() {

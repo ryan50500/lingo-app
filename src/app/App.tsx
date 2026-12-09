@@ -1,5 +1,5 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom";
-import { QuizSessionProvider } from "./QuizSessionContext";
+import { QuizSessionProvider } from "../context/QuizSessionContext";
 
 import { SetupPage } from "../features/setup/SetupPage";
 import { QuizPage } from "../features/quiz/QuizPage";
