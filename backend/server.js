@@ -12,7 +12,6 @@ app.use(express.json());
 
 // Receives quiz settings and generates quiz questions using OpenAI.
 app.post("/api/quiz/generate", async (req, res) => {
-  console.log("what about boo?");
   try {
     // 1. Get the quiz settings sent from SetupPage.tsx.
     const { topic, difficulty, questionCount } = req.body;
@@ -68,10 +67,16 @@ app.post("/api/quiz/generate", async (req, res) => {
     // 4. Convert OpenAI's JSON text into a JavaScript object.
     const quiz = JSON.parse(response.output_text);
 
-    // 5. Take the generated quiz.
-    // Convert it into JSON.
+    // 5. create a new array of questions with unique IDs
+    const questions = quiz.questions.map((q) => ({
+      ...q,
+      id: crypto.randomUUID(),
+    }));
+
+    console.log(questions);
+    // 6. Convert new array with unique IDs into JSON.
     // Send it back as the HTTP response to the frontend.
-    res.json(quiz);
+    res.json(questions);
   } catch (error) {
     console.error("Quiz generation error:", error);
 

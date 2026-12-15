@@ -19,7 +19,7 @@ export function SetupPage() {
     try {
       // Send the settings to the backend and receive the questions.
       const quizResult = await generateQuiz(settings);
-      setQuestions(quizResult.questions);
+      setQuestions(quizResult);
       navigate("/quiz");
 
       // We'll use these questions in the quiz flow next.

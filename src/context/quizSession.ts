@@ -5,6 +5,7 @@ export type QuizQuestion = {
   options: string[];
   correctAnswer: string;
   explanation: string;
+  id: string;
 };
 
 export type QuizSessionContextValue = {
