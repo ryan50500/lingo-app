@@ -74,6 +74,8 @@ app.post("/api/quiz/generate", async (req, res) => {
     }));
 
     console.log(questions);
+
+    console.log(difficulty);
     // 6. Convert new array with unique IDs into JSON.
     // Send it back as the HTTP response to the frontend.
     res.json(questions);

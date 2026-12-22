@@ -2,6 +2,10 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { generateQuiz } from "../../services/quizApi";
 import { useQuizSession } from "../../context/useQuizSession";
+import {
+  DIFFICULTIES,
+  type QuizSettings,
+} from "../../types/quizSettings.types";
 
 // Collects the user's quiz settings and sends them to the backend.
 export function SetupPage() {
@@ -9,13 +13,14 @@ export function SetupPage() {
   const { setQuestions } = useQuizSession();
 
   // Store the user's selected quiz settings.
-  const [settings, setSettings] = useState({
+  const [settings, setSettings] = useState<QuizSettings>({
     topic: "a completely random topic",
-    difficulty: "intermediate",
+    difficulty: "medium",
     questionCount: 10,
   });
   // Runs when the user clicks the Generate Quiz button.
   const handleGenerateQuiz = async () => {
+    console.log("the settings should be", settings);
     try {
       // Send the settings to the backend and receive the questions.
       const quizResult = await generateQuiz(settings);
@@ -37,18 +42,34 @@ export function SetupPage() {
       <select
         id="difficulty"
         value={settings.difficulty}
-        onChange={(event) =>
-          setSettings({
-            ...settings,
-            difficulty: event.target.value,
+        onChange={(event) => {
+          const difficulty = DIFFICULTIES.find(
+            (value) => value === event.currentTarget.value,
+          );
+
+          if (difficulty) {
+            setSettings((previous) => ({ ...previous, difficulty }));
+          }
+        }}
+      >
+        {DIFFICULTIES.map((difficulty) => (
+          <option key={difficulty} value={difficulty}>
+            {difficulty}
+          </option>
+        ))}
+      </select>
+      <button onClick={handleGenerateQuiz}>Generate Quiz</button>
+      <button
+        onClick={() =>
+          generateQuiz({
+            topic: "grammar",
+            difficulty: "medium",
+            questionCount: 10,
           })
         }
       >
-        <option value="medium">Medium</option>
-        <option value="hard">Hard</option>
-        <option value="very hard">Very Hard</option>
-      </select>
-      <button onClick={handleGenerateQuiz}>Generate Quiz</button>
+        Test invalid difficulty
+      </button>
     </div>
   );
 }

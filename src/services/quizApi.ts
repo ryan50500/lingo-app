@@ -1,11 +1,5 @@
 // quizApi.ts talks to your backend - contain a function that sends the settings to your server using fetch().
-
-// Defines the settings needed to generate a quiz.
-type QuizSettings = {
-  topic: string;
-  difficulty: string;
-  questionCount: number;
-};
+import type { QuizSettings } from "../types/quizSettings.types";
 
 // Sends the quiz settings to the backend and returns the generated questions.
 export async function generateQuiz(settings: QuizSettings) {
